@@ -1,18 +1,18 @@
 import pandas as pd
-df=pd.read_csv("HHS_Unaccompanied_Alien_Children_Program.csv")
+import numpy as np
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("data/HHS_Unaccompanied_Alien_Children_Program.csv")
 print(df.head())
-#
-# print(df.shape)
-#
-# print(df.columns)
-#
-# print(df.info())
-#
-# print(df.isnull().sum())
-#
+
+print(df.shape)
+print(df.columns)
+print(df.info())
+print(df.isnull().sum())
+
 df = df.dropna(how='all')
-#
-# print(df.isnull().sum())
+
+print(df.isnull().sum())
 
 print(df.duplicated().sum())
 
@@ -87,7 +87,7 @@ print(df[[
 
 print(df[df["Apprehended"]==0])
 
-import numpy as np
+
 df["Pipeline_Throughput"]=np.where(
     df["Apprehended"]==0,
     np.nan,
@@ -161,7 +161,6 @@ monthly_summary = df.groupby("Month").agg({
 
 print(monthly_summary)
 
-import numpy as np
 
 df["Bottleneck_Flag"] = np.where(
     df["Net_Accumulation"] > 0,
@@ -176,13 +175,16 @@ print(df.loc[df["Transfer_Efficiency"].idxmin()])
 print(df.loc[df["Transfer_Efficiency"].idxmax()])
 print(df.loc[df["Discharged"].idxmax()])
 
-import matplotlib.pyplot as plt
 
 plt.figure(figsize=(12,5))
 plt.plot(df["Date"], df["Apprehended"])
 plt.title("Children Apprehended Over Time")
 plt.xlabel("Date")
 plt.ylabel("Apprehended")
+plt.savefig(
+    "images/01_apprehended_trend.png",
+    bbox_inches="tight"
+)
 plt.show()
 
 plt.figure(figsize=(12,5))
@@ -190,6 +192,10 @@ plt.plot(df["Date"], df["Transferred"])
 plt.title("Children Transferred from CBP")
 plt.xlabel("Date")
 plt.ylabel("Transferred")
+plt.savefig(
+    "images/02_transfer_trend.png",
+    bbox_inches="tight"
+)
 plt.show()
 
 plt.figure(figsize=(12,5))
@@ -197,6 +203,10 @@ plt.plot(df["Date"], df["Discharged"])
 plt.title("Children Discharged from HHS Care")
 plt.xlabel("Date")
 plt.ylabel("Discharged")
+plt.savefig(
+    "images/03_discharge_trend.png",
+    bbox_inches="tight"
+)
 plt.show()
 
 plt.figure(figsize=(12,5))
@@ -204,6 +214,10 @@ plt.plot(df["Date"], df["Backlog"])
 plt.title("Backlog Trend")
 plt.xlabel("Date")
 plt.ylabel("Backlog")
+plt.savefig(
+    "images/04_backlog_trend.png",
+    bbox_inches="tight"
+)
 plt.show()
 
 plt.figure(figsize=(12,5))
@@ -211,6 +225,10 @@ plt.plot(df["Date"], df["Transfer_Efficiency"])
 plt.title("Transfer Efficiency Trend")
 plt.xlabel("Date")
 plt.ylabel("Efficiency (%)")
+plt.savefig(
+    "images/05_transfer_efficiency_trend.png",
+    bbox_inches="tight"
+)
 plt.show()
 
 plt.figure(figsize=(12,5))
@@ -218,12 +236,20 @@ plt.plot(df["Date"], df["Discharged_Effectiveness"])
 plt.title("Discharge Effectiveness Trend")
 plt.xlabel("Date")
 plt.ylabel("Effectiveness (%)")
+plt.savefig(
+    "images/06_discharge_effectiveness_trend.png",
+    bbox_inches="tight"
+)
 plt.show()
 
 monthly_summary[["Apprehended","Transferred","Discharged"]].plot(
     figsize=(12,5)
 )
 plt.title("Monthly Pipeline Flow")
+plt.savefig(
+    "images/07_monthly_pipeline_flow.png",
+    bbox_inches="tight"
+)
 plt.show()
 
 

@@ -43,15 +43,21 @@ Columns:
 - Bottleneck Detection
 
 ## Project Structure
-
-Care_Transition_Project/
+```text
+um_care_p1/
+│
+├── images/
 │
 ├── app.py
-├── care_pipeline_final.csv
-├── report.docx
-├── screenshots/
-└── README.md
-
+├── main.py
+├── README.md
+├── requirements.txt
+├── Care Transition Efficiency Report.pdf
+│
+├── data/
+│   └── care_pipeline_final.csv
+    └── HHS_Unaccompanied_Alien_Children_Program.csv
+```
 ## How to Run
 
 ```bash
@@ -67,3 +73,7 @@ streamlit run app.py
 
 ## Author
 Vaishnavi Metkar
+
+## Acknowledgement
+
+This project was completed as part of the Unified Mentor Data Analytics Program.
